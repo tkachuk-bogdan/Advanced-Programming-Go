@@ -36,8 +36,8 @@ func (a *BankAccount) Withdraw(amount float64) error {
 	if amount <= 0 {
 		return errors.New("amount must be greater than 0")
 	}
-	if amount > a.Balance {
-		return errors.New("insufficient funds")
+	if a.Balance < amount {
+		return errors.New("available balance can not be less then the withdraw amount")
 	}
 	a.Balance -= amount
 	a.transactions = append(a.transactions, fmt.Sprintf("WITHDRAW -%.2f", amount))
